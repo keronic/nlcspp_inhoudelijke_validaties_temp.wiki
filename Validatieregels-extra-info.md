@@ -36,3 +36,35 @@ De volgende situaties worden getest bij het valideren van de verschillende geome
 - Vlak volledig buiten projectvlak 
 
 ![image](https://github.com/user-attachments/assets/176c8398-e885-4564-bcc8-0f780b5c90d4)
+
+# R.4
+De volgende situaties worden getest op lijnen en polygons
+
+## Lijngeometrie
+### Positief
+* Lijnsegmenten tussen 10cm en 50cm
+* Hoeken tussen lijnsegmenten <45 graden
+![image](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/blob/main/doc/screenshots/r4/r4_line_correct.png)
+
+### Negatief
+* Lijnsegmenten >50cm
+![image](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/blob/main/doc/screenshots/r4/r4_line_too_long.png)
+
+* Lijnsegmenten < 10 cm
+![image](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/blob/main/doc/screenshots/r4/r4_line_too_short.png)
+
+* Hoeken tussen lijnsegmenten >45 graden
+![image](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/blob/main/doc/screenshots/r4/r4_line_too_steep.png)
+
+## Polygongeometrie
+### Positief
+* Lijnsegmenten tussen 10cm en 50cm
+![image](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/blob/main/doc/screenshots/r4/r4_polygon_correct.png)
+
+### Negatief
+* Lijnsegment >50cm
+![image](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/blob/main/doc/screenshots/r4/r4_polygon_line_too_long.png)
+
+* Lijnsegment <10cm
+![image](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/blob/main/doc/screenshots/r4/r4_polygon_line_too_short.png)
+_Note: In deze foto zijn 4 punten aanwezig, door de korte afstand lijkt het op 3_
