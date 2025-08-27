@@ -237,3 +237,34 @@ De volgende situaties worden getest:
 - OVLoverdrachtspunt zonder Aansluitset
 - OVLoverdrachtspunt zonder Mastnummer
 
+# R.13 - Verplichte kenmerken MSoverdrachtspunt
+De volgende situaties worden getest:
+
+## Positief
+- MSoverdrachtspunt met alle verplichte waarden ingevuld
+
+## Negatief
+-MSoverdrachtspunt zonder Identificatie
+
+# R.14 - Verplichte kenmerken Stations en Kasten
+De volgende situaties worden getest:
+
+## Positief
+- LSkast met alle verplichte waarden ingevuld
+- MSstation met alle verplichte waarden ingevuld
+- HSstation met alle verplichte waarden ingevuld
+
+## Negatief
+- Object zonder Nummer
+- Object zonder Functie
+
+# R.15 - Verplichte kenmerken mantelbuis
+De volgende situaties worden getest:
+
+## Positief
+- Amantelbuis met alle verplichte waarden ingevuld
+
+## Negatief
+- Amantelbuis zonder Materiaal
+- Amantelbuis zonder Diameter
+- Amantelbuis zonder Thema
