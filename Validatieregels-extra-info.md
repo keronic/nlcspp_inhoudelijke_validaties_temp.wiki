@@ -333,6 +333,58 @@ De volgende situaties worden getest:
 - Amantelbuis zonder Diameter
 - Amantelbuis zonder Thema
 
+# R.20 - Topologie punt objecten Elec
+De volgende situaties worden getest:
+
+## Positief
+- MSmof correct verbonden met kabel
+- MSoverdrachtspunt verbonden met kabel
+![image](https://github.com/user-attachments/assets/29b0654e-029c-417b-b15a-6ac76529bd90)
+
+
+## Negatief
+- MSmof totaal niet verbonden met kabel
+- MSmof ligt onder de kabel (andere z-coordinaat dan de kabel)
+![image](https://github.com/user-attachments/assets/ed595568-3717-48a6-aadc-06d0c7011828)
+
+# R.21 - Geldig eindpunt kabel
+De volgende situaties worden getest:
+
+## Positief
+- Kabels verbonden aan zowel een correcte mof als correct station
+- Kabels niet verbonden maar met status verlaten
+![image](https://github.com/user-attachments/assets/4263b0c4-7e4d-4193-b976-f2b99ca0a061)
+
+## Negatief
+- Kabels niet verbonden aan geldige objecten
+![image](https://github.com/user-attachments/assets/cd592764-1b1c-4f13-8dfa-a915f67dcea4)
+- Kabel aan 1 eind niet verbonden
+![image](https://github.com/user-attachments/assets/7347d8df-61ba-4042-8e2d-d742ee980aa7)
+
+# R.22 - Kabels zelfde Netvlak
+De volgende situaties worden getest:
+
+## Positief
+- MSkabel verbonden aan een andere MSkabel
+![image](https://github.com/user-attachments/assets/cd06b43f-e6b7-4c35-8f47-77a2108b9340)
+
+## Negatief
+- MSKabel verbonden aan een LSkabel
+- MSKabel verbonden aan een HSkabel
+![image](https://github.com/user-attachments/assets/7f8b381d-071e-459e-b0f7-59ef079f2454z)
+
+# R.23 - Verbonden kabels zelfde kenmerken
+De volgende situaties worden getest:
+
+## Positief
+- 2 MSkabels aan elkaar verbonden met dezelfde kenmerken
+
+## Negatief
+- 2 MSkabels aan elkaar verbonden waar de Bedrijfstoestand niet met elkaar overeenkomen
+- 2 MSkabels aan elkaar verbonden waar het Spanningsniveau niet met elkaar overeenkomen
+- 2 MSkabels aan elkaar verbonden waar het Subnettype niet met elkaar overeenkomen
+- 2 MSkabels aan elkaar verbonden waar het Verbindingnummer niet met elkaar overeenkomen
+
 # R.24 - Fase MS Kabel
 De volgende situaties worden getest
 
@@ -364,6 +416,75 @@ De volgende situaties worden getest
 
 ### L3
 - MSkabel met een FaseAanduiding waar de eerste 2 characters `3x` zijn
+
+# R.25 - Verbonden kabels juiste fase
+De volgende situaties worden getest:
+
+## Positief
+- 1 kabel
+  - Waar de test altijd slaagt, want hier wordt geen controle op uitgevoerd
+- 2 kabels waarbij allebei de kabels dezelfde FaseAanduiding hebben
+  - Dit wordt voor zowel `3 Fasen`, `L1`, `L2` en `L3` getest
+- 3 kabels waarbij alle de kabels dezelfde FaseAanduiding hebben
+  - Dit wordt voor zowel `3 Fasen`, `L1`, `L2` en `L3` getest
+- 4 kabels waar 1 kabel `3 Fasen` als FaseAanduiding heeft en de andere hebben een FaseAanduiding `L1`, `L2` en `L3`
+- 5 kabels
+  - Waar de test altijd slaagt, want hier wordt geen controle op uitgevoerd
+
+## Negatief
+- 2 kabels waar 1 kabel de FaseAanduiding `N` heeft
+- 2 kabels waar de twee kabels andere FaseAanduiding hebben
+- 3 kabels waar 1 kabel de FaseAanduiding `N` heeft
+- 3 kabels waar de drie kabels andere FaseAanduiding hebben
+- 4 kabels waar 1 kabel de FaseAanduiding `N` heeft
+- 4 kabels waar de combinatie `L1`, `L2` en `L3` niet volledig terug komen in de FaseAanduidingen
+
+# R.26 - Aantal kabels en mof functie
+De volgende situaties worden getest:
+
+## Positief
+- Een aftak mof waar 2 kabels aan zijn verbonden
+  - 1 hiervan heeft status `NIEUW` en de andere heeft status `BESTAAND`
+- Een aftak mof waar 3 kabels aan zijn verbonden
+  - Hier hebben alle kabels de status `NIEUW`
+- Een eindmof met 1 verbonden kabel
+- Een einddop met 1 verbonden kabel
+- Een loodkop mof met 1 verbonden kabel
+- Een Eind Geaard mof met 1 verbonden kabel
+- Een verbindingsmof met 2 verbonden kabels
+  - Hier hebben allebei kabels dezelfde FaseAanduiding
+- Een verbindingsmof met 3 verbonden kabels
+  - Hier hebben de kabels FaseAanduiding `L1`, `L2` of `L3`. Deze moeten alle 3 1x voorkomen
+- Een Zegelwijzing mof met 2 verbonden kabels
+  - Hier hebben allebei kabels dezelfde FaseAanduiding
+- Een Zegelwijziging mof met 3 verbonden kabels
+  - Hier hebben de kabels FaseAanduiding `L1`, `L2` of `L3`. Deze moeten alle 3 1x voorkomen
+- Een mantelreparatie mof met 2 verbonden kabels
+  - Hier hebben allebei kabels dezelfde FaseAanduiding
+- Een mantelreparatie mof met 3 verbonden kabels
+  - Hier hebben de kabels FaseAanduiding `L1`, `L2` of `L3`. Deze moeten alle 3 1x voorkomen
+
+## Negatief
+- Een aftakmof op 2 kabels
+  - Deze hebben allebei de status `BESTAAND`
+- Een aftakmof op 3 kabels
+  - Deze hebben alle 3 de status `NIEUW`
+- Een eindmof met 0 verbonden kabels
+- Een loodkop mof met 2 verbonden kabels
+- Een einddop met 0 verbonden kabels
+- Een eind geaard mof met 0 verbonden kabels
+- Een verbindingsmof met 2 verbonden kabels
+  - Hier hebben de kabels een andere FaseAanduiding
+- Een verbindingsmof met 3 verbonden kabels
+  - Hier hebben de kabels FaseAanduiding `L1` en `L2`
+- Een Zegelwijzing mof met 2 verbonden kabels
+  - Hier hebben de kabels een andere FaseAanduiding
+- Een Zegelwijziging mof met 3 verbonden kabels
+  - Hier hebben de kabels FaseAanduiding `L1` en `L2`
+- Een mantelreparatie mof met 2 verbonden kabels
+  - Hier hebben de kabels een andere FaseAanduiding
+- Een mantelreparatie mof met 3 verbonden kabels
+  - Hier hebben de kabels FaseAanduiding `L1` en `L2`
 
 # R.27 - Mantelbuis past in mantelbuis
 De volgende situaties worden getest:
