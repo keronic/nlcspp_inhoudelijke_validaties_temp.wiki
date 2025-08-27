@@ -147,3 +147,93 @@ De volgende situaties worden getest:
 
 ### Verwijderd object
 - Zowel geen GisId als AssetId
+
+# R.6 - Inmeetwijze en Nauwkeurigheid Assets Elec
+De volgende situaties worden getest:
+## Positief
+- Alle objecten hebben Nauwkeurigheid en Inmeetwijze
+
+## Negatief
+- Geen Nauwkeurigheid; wel Inmeetwijze
+- Wel Nauwkeurigheid; geen Inmeetwijze
+- Zowel geen Nauwkeurigheid als Inmeetwijze
+
+# R.7 - Subnettype gevuld voor LS en MS Kabel
+De volgende situaties worden getest:
+
+## Positief
+- LSkabel met Subnettype
+- MSkabel met Subnettype
+- LSmof met Subnettype
+
+## Negatief
+- LSkabel zonder Subnettype
+- MSkabel zonder Subnettype
+- LSmof zonder Subnettype
+
+# R.8 - Verplichte kenmerken Kabels
+De volgende situaties worden getest:
+
+## Positief
+- LSkabel met alle attributen ingevuld
+- MSkabel met alle attributen ingevuld
+- HSkabel met alle attributen ingevuld
+
+## Negatief
+- Object zonder Aardingsysteem
+- Object zonder Bovengronds
+- Object zonder Fabrikant
+- Object zonder FaseAanduiding
+- Object zonder Functie
+- Object zonder KabelOpbouw
+- Object zonder met "KEUZE ONTBREEKT IN LIJST" voor Uitvoering waar het OmschrijvingUitvoering attribuut vervolgens niet is ingevuld
+- Object zonder Spanningsniveau
+- Object zonder Uitvoering
+- Object zonder Verbindingsnummer
+
+# R.9 - Aanlegdatum gevuld
+De volgende situaties worden getest:
+
+## Positief
+- Objecten met een ingevulde DatumAanleg waar de datum in de toekomst ligt
+
+## Negatief
+- Object zonder DatumAanleg
+- Object met een DatumAanleg in het verleden
+
+# R.10 - Verplichte kenmerken moffen
+De volgende situaties worden getest:
+
+## Positief
+- LSmof met alle verplichte velden ingevuld
+- MSmof met alle verplichte velden ingevuld
+- HSmof met alle verplichte velden ingevuld
+
+## Negatief
+- Object zonder CrossBondingAanwezig
+- Object zonder Functie
+- Object zonder NaamMonteur
+- Object zonder Verbindingnummer
+
+# R.11 - Verplichte kenmerken LSoverdrachtspunt
+De volgende situaties worden getest:
+
+## Positief
+- LSoverdrachtspunt met alle verplichte velden ingevuld
+
+## Negatief
+- LSoverdrachtspunt zonder EigenRichting
+- LSoverdrachtspunt zonder Functie
+- LSoverdrachtspunt zonder FaseAanduiding
+- LSoverdrachtspunt zonder Aardingsysteem 
+
+# R.12 - Verplichte kenmerken OVLoverdrachtspunt
+De volgende situaties worden getest:
+
+## Positief
+- OVLoverdrachtspunt met alle verplichte waarden ingevuld
+
+## Negatief
+- OVLoverdrachtspunt zonder Aansluitset
+- OVLoverdrachtspunt zonder Mastnummer
+
