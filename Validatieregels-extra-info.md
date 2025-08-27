@@ -1,3 +1,8 @@
+Hier volgen alle regels en de situaties die getest worden; waar nodig wordt ook een visualisatie van de data gegeven.
+Positief betekend dat deze data volgens alle Schematron regels moet slagen. Negatief betekend dat het moet falen.
+
+***
+
 # R.1 - Bestand bevat NLCS Objecten
 Er worden 2 bestanden getest:
 
@@ -180,16 +185,41 @@ De volgende situaties worden getest:
 - HSkabel met alle attributen ingevuld
 
 ## Negatief
-- Object zonder Aardingsysteem
-- Object zonder Bovengronds
-- Object zonder Fabrikant
-- Object zonder FaseAanduiding
-- Object zonder Functie
-- Object zonder KabelOpbouw
-- Object zonder met "KEUZE ONTBREEKT IN LIJST" voor Uitvoering waar het OmschrijvingUitvoering attribuut vervolgens niet is ingevuld
-- Object zonder Spanningsniveau
-- Object zonder Uitvoering
-- Object zonder Verbindingsnummer
+### LSkabel
+- LSkabel zonder Aardingsysteem
+- LSkabel zonder Bovengronds
+- LSkabel zonder Fabrikant
+- LSkabel zonder FaseAanduiding
+- LSkabel zonder Functie
+- LSkabel zonder KabelOpbouw
+- LSkabel zonder met "KEUZE ONTBREEKT IN LIJST" voor Uitvoering waar het OmschrijvingUitvoering attribuut vervolgens niet is ingevuld
+- LSkabel zonder Spanningsniveau
+- LSkabel zonder Uitvoering
+- LSkabel zonder Verbindingsnummer
+
+### MSkabel
+- MSkabel zonder Aardingsysteem
+- MSkabel zonder Bovengronds
+- MSkabel zonder Fabrikant
+- MSkabel zonder FaseAanduiding
+- MSkabel zonder Functie
+- MSkabel zonder KabelOpbouw
+- MSkabel zonder met "KEUZE ONTBREEKT IN LIJST" voor Uitvoering waar het OmschrijvingUitvoering attribuut vervolgens niet is ingevuld
+- MSkabel zonder Spanningsniveau
+- MSkabel zonder Uitvoering
+- MSkabel zonder Verbindingsnummer
+
+### HSkabel
+- HSkabel zonder Aardingsysteem
+- HSkabel zonder Bovengronds
+- HSkabel zonder Fabrikant
+- HSkabel zonder FaseAanduiding
+- HSkabel zonder Functie
+- HSkabel zonder KabelOpbouw
+- HSkabel zonder met "KEUZE ONTBREEKT IN LIJST" voor Uitvoering waar het OmschrijvingUitvoering attribuut vervolgens niet is ingevuld
+- HSkabel zonder Spanningsniveau
+- HSkabel zonder Uitvoering
+- HSkabel zonder Verbindingsnummer
 
 # R.9 - Aanlegdatum gevuld
 De volgende situaties worden getest:
@@ -198,8 +228,21 @@ De volgende situaties worden getest:
 - Objecten met een ingevulde DatumAanleg waar de datum in de toekomst ligt
 
 ## Negatief
-- Object zonder DatumAanleg
-- Object met een DatumAanleg in het verleden
+### MSkabel
+- MSkabel zonder DatumAanleg
+- MSkabel met een DatumAanleg in het verleden
+
+### MSmof
+- MSmof zonder DatumAanleg
+- MSmof met een DatumAanleg in het verleden
+
+### MSoverdrachtspunt
+- MSoverdrachtspunt zonder DatumAanleg
+- MSoverdrachtspunt met een DatumAanleg in het verleden
+
+### MSstation
+- MSstation zonder DatumAanleg
+- MSstation met een DatumAanleg in het verleden
 
 # R.10 - Verplichte kenmerken moffen
 De volgende situaties worden getest:
@@ -210,10 +253,22 @@ De volgende situaties worden getest:
 - HSmof met alle verplichte velden ingevuld
 
 ## Negatief
-- Object zonder CrossBondingAanwezig
-- Object zonder Functie
-- Object zonder NaamMonteur
-- Object zonder Verbindingnummer
+### LSMof
+- LSmof zonder Functie
+- LSmof zonder Bovengronds
+- LSmof zonder Verbindingnummer
+
+### MSmof
+- MSMof zonder CrossBondingAanwezig
+- MSmof zonder Functie
+- MSmof zonder NaamMonteur
+- MSmof zonder Verbindingnummer
+
+### HSmof
+- HSMof zonder CrossBondingAanwezig
+- HSmof zonder Functie
+- HSmof zonder NaamMonteur
+- HSmof zonder Verbindingnummer
 
 # R.11 - Verplichte kenmerken LSoverdrachtspunt
 De volgende situaties worden getest:
@@ -255,8 +310,17 @@ De volgende situaties worden getest:
 - HSstation met alle verplichte waarden ingevuld
 
 ## Negatief
-- Object zonder Nummer
-- Object zonder Functie
+### LSkast
+- LSkast zonder Nummer
+- LSkast zonder Functie
+
+### MSstation
+- MSstation zonder Nummer
+- MSstation zonder Functie
+
+### HSstation
+- HSstation zonder Nummer
+- HSstation zonder Functie
 
 # R.15 - Verplichte kenmerken mantelbuis
 De volgende situaties worden getest:
@@ -268,3 +332,68 @@ De volgende situaties worden getest:
 - Amantelbuis zonder Materiaal
 - Amantelbuis zonder Diameter
 - Amantelbuis zonder Thema
+
+# R.24 - Fase MS Kabel
+De volgende situaties worden getest
+
+## Positief
+### 3 Fasen
+- MSkabel met een FaseAanduiding waar de eerste 2 characters `3x` zijn
+
+### L1
+- MSkabel met een FaseAanduiding waar de eerste 2 characters `1x` zijn
+
+### L2
+- MSkabel met een FaseAanduiding waar de eerste 2 characters `1x` zijn
+
+### L3
+- MSkabel met een FaseAanduiding waar de eerste 2 characters `1x` zijn
+
+### N
+- MSkabel met een FaseAanduiding waar de eerste 2 characters `1x` zijn
+- MSkabel met een FaseAanduiding waar de eerste 2 characters `3x` zijn
+
+## Negatief
+- MSkabel met een FaseAanduiding waar de eerste 2 characters `1x` zijn
+
+### L1
+- MSkabel met een FaseAanduiding waar de eerste 2 characters `3x` zijn
+
+### L2
+- MSkabel met een FaseAanduiding waar de eerste 2 characters `3x` zijn
+
+### L3
+- MSkabel met een FaseAanduiding waar de eerste 2 characters `3x` zijn
+
+# R.27 - Mantelbuis past in mantelbuis
+De volgende situaties worden getest:
+
+## Positief
+- Een Amantelbuis met bijbehorende AmantelbuisInhoud waar de diameter groter is dan die van de inhoud
+
+## Negatief
+- Een Amantelbuis met bijbehorende AmantelbuisInhoud waar de diameter kleiner is dan die van de inhoud
+
+# R.28 - Mantelbuis Inhoud aanwezig
+De volgende situaties worden getest:
+
+## Positief
+- Een Amantelbuis met Status `IN BEDRIJF` met bijbehorende AmantelbuisInhoud
+- Een Amantelbuis met Status `RESERVE` zonder bijbehorende AmantelbuisInhoud
+
+## Negatief
+- Een Amantelbuis met Status `IN BEDRIJF` zonder bijbehorende AmantelbuisInhoud
+- Een Amantelbuis met Status `RESERVE` met bijbehorende AmantelbuisInhoud
+
+# R.29 - Verplaatsing goed vastgelegd
+De volgende situaties worden getest:
+
+## Positief
+- MSkabel met goed vastgelegde verplaatsing
+- LSkabel met goed vastgelegde verplaatsing
+
+## Negatief
+- LSkabel met status `VERWIJDERD` waar alsnog een verplaatsing voor is gedocumenteerd
+- LSkabel waar geen GisId match voor is om de verplaatsing mee te documenteren
+- MSkabel met status `VERWIJDERD` waar alsnog een verplaatsing voor is gedocumenteerd
+- MSkabel waar geen GisId match voor is om de verplaatsing mee te documenteren
