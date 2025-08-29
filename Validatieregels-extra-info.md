@@ -7,11 +7,11 @@ Positief betekend dat deze data volgens alle Schematron regels moet slagen. Nega
 Er worden 2 bestanden getest:
 
 ## Positief
-- Een bestand met 1 Aprojectreferentie en 1 ander NLCS object
+- Een bestand met 1 `AprojectReferentie` en 1 ander NLCS object
 
 ## Negatief
-- Een bestand met alleen 1 Aprojectreferentie
-- Een bestand met allen 1 ander NLCS object
+- Een bestand met alleen 1 `AprojectReferentie`
+- Een bestand met alleen 1 NLCS object
 
 # R.2 - Combinatie NLCS Status en Tekeningsoort
 De volgende combinaties worden getest:
@@ -406,6 +406,7 @@ De volgende situaties worden getest
 - MSkabel met een FaseAanduiding waar de eerste 2 characters `3x` zijn
 
 ## Negatief
+### 3 Fasen
 - MSkabel met een FaseAanduiding waar de eerste 2 characters `1x` zijn
 
 ### L1
