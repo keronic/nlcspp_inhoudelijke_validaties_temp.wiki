@@ -1,5 +1,11 @@
 # Doc Validation CI
 
+## Trigger
+
+Aanmaken/updaten van een pull request en bij een push naar `main`.
+
+## Stappen
+
 1. **Run tests** 
    
    Valideert dat `doc/NLCSValidatieRegels.xml` voldoet aan de eisen van `doc/NLCSValidatieRegels.xsd`.
@@ -18,6 +24,12 @@ _Voorbeeld falende run:_
 
 # Rule Coverage CI
 
+## Trigger
+
+Aanmaken/updaten van een pull request en bij een push naar `main`.
+
+## Stappen
+
 1. **Check rule coverage** 
 
    Controleert of alle regels uit `doc/NLCSValidatieRegels.xml` gedekt zijn in `validation_schemas/base/v11.sch`. Workflow faalt indien regels niet geïmplementeerd zijn en/of niet bestaande regels in het Schematron bestand aanwezig zijn.
@@ -27,6 +39,12 @@ _Voorbeeld falende run:_
 <img width="913" height="288" alt="image" src="https://github.com/user-attachments/assets/d765f1c2-b3cd-4b00-8ac2-5dd25e2e561a" />
 
 # Rule Validation CI
+
+## Trigger
+
+Aanmaken/updaten van een pull request en bij een push naar `main`.
+
+## Stappen
 
 1. **Install dependencies** 
 
@@ -42,7 +60,7 @@ _Voorbeeld falende run:_
 
 4. **Upload validation results**
 
-   Upload de validatierapporten als een artifact, wat nuttig zijn bij het debuggen van de tests en workflow zelf.
+   Upload de validatierapporten als een artifact, wat nuttig zijn bij het debuggen van de tests of workflow.
 
 5. **Validate test reports** 
    
@@ -54,6 +72,12 @@ _Voorbeeld falende run (artifact wordt ook geüpload bij een succesvolle run):_
 
 
 # Deliverables
+
+## Trigger
+
+Pushen van een tag, startend met `v` (bijvoorbeeld `v1.0.0`).
+
+## Stappen
 
 1. **Install dependencies** 
 
@@ -67,5 +91,25 @@ _Voorbeeld falende run (artifact wordt ook geüpload bij een succesvolle run):_
 
 3. **Transpile Schematron to XSL**
 
-   
+   Transpileer de Schematron bestanden met scope checks naar XSL.
+
+4. **Bundle deliverables**
+
+   Kopieert en verpakt de benodigde bestanden voor de release in `dist.zip`: 
+   - De zojuist getranspileerde XSL-representatie van de Schematron bestanden
+   - De benodigde XSL functies voor o.a. geometrie en configuratie
+   - Configuratiebestanden uit `doc` en `configuration`
+   - Lokalisaties (Nederlands en Engels) van de berichten voor falende asserts 
+
+5. **Upload deliverables**
+
+   Upload de deliverables als een artifact, wat nuttig zijn bij het debuggen van de release of workflow.
+
+6. **Upload release**
+
+   Upload de deliverables (naast de source code) als een release op GitHub.  
+
+_Voorbeeld succesvolle release:_
+
+<img width="1246" height="591" alt="image" src="https://github.com/user-attachments/assets/39e906f2-2a4b-4f4b-962b-7dd979e39b59" />
 
