@@ -18,7 +18,7 @@ Aanmaken/updaten van een pull request en bij een push naar `main`.
 
    Genereert `NLCSValidatieRegels.html` en controleert of deze overeenkomt met de huidige inhoud van het bestand. 
 
-_Voorbeeld falende run:_
+## Voorbeeld falende run
 
 <img width="1364" height="263" alt="image" src="https://github.com/user-attachments/assets/3cb3512c-c9f7-40fc-993d-318cfb5670cf" />
 
@@ -34,7 +34,7 @@ Aanmaken/updaten van een pull request en bij een push naar `main`.
 
    Controleert of alle regels uit `doc/NLCSValidatieRegels.xml` gedekt zijn in `validation_schemas/base/v11.sch`. Workflow faalt indien regels niet geïmplementeerd zijn en/of niet bestaande regels in het Schematron bestand aanwezig zijn.
 
-_Voorbeeld falende run:_
+## Voorbeeld falende run
 
 <img width="913" height="288" alt="image" src="https://github.com/user-attachments/assets/d765f1c2-b3cd-4b00-8ac2-5dd25e2e561a" />
 
@@ -66,10 +66,11 @@ Aanmaken/updaten van een pull request en bij een push naar `main`.
    
    Controlleert of elk validatierapport van de slagende testdata geslaagd is (geen falende asserts bevat), en elk validatierapport van de falende testdata gefaald is (op zijn minst één falende assert bevat). 
 
-_Voorbeeld falende run (artifact wordt ook geüpload bij een succesvolle run):_
+## Voorbeeld falende* run
 
 <img width="1348" height="630" alt="image" src="https://github.com/user-attachments/assets/2d72d4aa-e686-419d-8e91-84075f1a65e1" />
 
+_*Artifact wordt ook geüpload bij een succesvolle run._
 
 # Deliverables
 
@@ -109,7 +110,7 @@ Pushen van een tag, startend met `v` (bijvoorbeeld `v1.0.0`).
 
    Upload de deliverables (naast de source code) als een release op GitHub.  
 
-_Voorbeeld succesvolle release:_
+## Voorbeeld succesvolle release
 
 <img width="1246" height="591" alt="image" src="https://github.com/user-attachments/assets/39e906f2-2a4b-4f4b-962b-7dd979e39b59" />
 
