@@ -17,19 +17,91 @@ dist
 
 # 2. **Configureer validatie**
 
-   Pas `configuration/config.xml` aan, de volgende eigenschappen zijn beschikbaar:
-   - Language: `nl` of `en`
+Pas `configuration/config.xml` aan, de volgende eigenschappen zijn beschikbaar:
+- Language: `nl` of `en`
 
 # 3. **Genereer validatierapport voor NLCS++ bestand**
 
-   Gebruik een XSL Transformer om een NLCS++ bestand te valideren. Gebruik hiervoor `src/base/v11.xsl` in combinatie met de NLCS++ XML. Het outputformaat is `.svrl.xml`. 
+Gebruik een XSL Transformer om een NLCS++ bestand te valideren. Gebruik hiervoor `src/base/v11.xsl` in combinatie met de NLCS++ XML. Het outputformaat is `.svrl.xml`. 
 
-   Hieronder een voorbeeld van valideren met Java en [Saxon-HE](https://github.com/Saxonica/Saxon-HE):
+Hieronder een voorbeeld van valideren met Java en [Saxon-HE](https://github.com/Saxonica/Saxon-HE):
 
-   ```console
-   java -jar saxon-he.jar -xsl:src/base/v11.xsl -s:path/to/nlcspp.xml -o:path/to/nlcspp_report.svrl.xml
-   ```
+```console
+java -jar saxon-he.jar -xsl:src/base/v11.xsl -s:path/to/nlcspp.xml -o:path/to/nlcspp_report.svrl.xml
+```
 
 # 4. **Verwerken validatierapport**
-   
-   
+
+Het rapport bevat informatie over de uitgevoerde validaties en gedetailleerde informatie of de falende validaties. Hieronder is een snippet uit een rapport met falende validaties:
+
+```xml
+...
+<svrl:fired-rule context="//nlcs:MSstation[keronic:rule-within-scope-for-object(3, .)] | //nlcs:ABeschermingsvlak[keronic:rule-within-scope-for-object(3, .)]"/>
+<svrl:failed-assert id="assert-area-interacts-with-project-area" test="keronic:area-2d-interacts-with-area-2d($area_pos_list, $project_area_pos_list)" location="/Q{NLCSnetbeheer}NLCSnetbeheerType[1]/Q{NLCSnetbeheer}MSstation[1]">
+  <svrl:property-reference property="scope">
+    <svrl:text>Bestaande Situatie alle bedrijfstoestanden</svrl:text>
+  </svrl:property-reference>
+  <svrl:property-reference property="rule-number">
+    <svrl:text>3</svrl:text>
+  </svrl:property-reference>
+  <svrl:property-reference property="severity">
+    <svrl:text>Fout</svrl:text>
+  </svrl:property-reference>
+  <svrl:property-reference property="object-type">
+    <svrl:text>MSstation</svrl:text>
+  </svrl:property-reference>
+  <svrl:property-reference property="object-id">
+    <svrl:text>611B</svrl:text>
+  </svrl:property-reference>
+  <svrl:property-reference property="geometry-2d">
+    <svrl:text>170.0 120.0 220.0 70.0 180.0 30.0 170.0 120.0</svrl:text>
+  </svrl:property-reference>
+  <svrl:text>
+    Object ligt buiten het projectgebied.
+  </svrl:text>
+</svrl:failed-assert>
+...
+```
+
+***
+
+In de bovenste regel zien we dat er een regels is afgetrapt, in dit geval voor een `MSstation` of `ABeschermingsvlak`:
+```xml
+<svrl:fired-rule context="//nlcs:MSstation[keronic:rule-within-scope-for-object(3, .)] | //nlcs:ABeschermingsvlak[keronic:rule-within-scope-for-object(3, .)]"/>
+```
+
+***
+
+Direct hieronder staat een `svrl:failed-assert` element; het object voldoet niet aan de eisen van de regel:
+```xml
+<svrl:failed-assert id="assert-area-interacts-with-project-area" test="keronic:area-2d-interacts-with-area-2d($area_pos_list, $project_area_pos_list)" location="/Q{NLCSnetbeheer}NLCSnetbeheerType[1]/Q{NLCSnetbeheer}MSstation[1]">
+  ...
+</svrl:failed-assert>
+```
+
+***
+
+Binnen de `svrl:failed-assert` is meer gedetailleerde informatie over het falen van de validatie te vinden. Onder 
+```xml
+<svrl:property-reference property="scope">
+  <svrl:text>Bestaande Situatie alle bedrijfstoestanden</svrl:text>
+</svrl:property-reference>
+<svrl:property-reference property="rule-number">
+  <svrl:text>3</svrl:text>
+</svrl:property-reference>
+<svrl:property-reference property="severity">
+  <svrl:text>Fout</svrl:text>
+</svrl:property-reference>
+<svrl:property-reference property="object-type">
+  <svrl:text>MSstation</svrl:text>
+</svrl:property-reference>
+<svrl:property-reference property="object-id">
+  <svrl:text>611B</svrl:text>
+</svrl:property-reference>
+<svrl:property-reference property="geometry-2d">
+  <svrl:text>170.0 120.0 220.0 70.0 180.0 30.0 170.0 120.0</svrl:text>
+</svrl:property-reference>
+<svrl:text>
+  Object ligt buiten het projectgebied.
+</svrl:text>
+```
