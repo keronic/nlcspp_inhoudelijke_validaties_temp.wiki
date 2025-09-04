@@ -56,7 +56,7 @@ Implementeer de regel als een Schematron abstract pattern in `validation_schemas
 
 Maak `validation_schemas/patterns/v11/[regelnummer].sch` aan, die het zojuist gecreëerde abstract pattern implementeert. Hierbij is het belangrijk om rekening te houden met het volgende:
 - Om het abstract pattern correct te implementeren moet het `is-a` attribuut overeenkomen met het `id` van het abstract pattern
-- Zorg ervoor dat voor elke property in het abstract pattern een waarde wordt gezet
+- Zorg ervoor dat voor elke waarde van `properties` in het abstract pattern een parameter wordt gezet
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -88,3 +88,79 @@ Zorg er daarnaast voor de referenties naar het pattern en abstract pattern aanwe
 ```
 
 # 3. Testdata toevoegen
+
+## 3.1 Slagende tests
+
+Creëer de map `templates/v11/[regelnummer]/passing`, en voeg hieraan XML bestanden toe om te valideren. Hierbij is het belangrijk om rekening te houden met het volgende:
+- De testdata moet slagend zijn; aan alle eisen van de betreffende regel moet worden voldaan
+- Probeer zo veel mogelijk edge cases te testen
+- Het is niet nodig om de testdata op te splitsen in losse bestanden
+- Om te voldoen aan de XSD is een `AprojectReferentie` verplicht en moet deze en ieder NLCS++ object een `Handle` bevatten
+- Voeg geen velden/elementen toe die niet relevant zijn voor de test
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<NLCSnetbeheerType xmlns:keuzelijst="NLCSnetbeheer"
+                   xmlns:gml="http://www.opengis.net/gml/3.2"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="NLCSnetbeheer">
+    <VersieNummer>11</VersieNummer>
+    <AprojectReferentie>
+        <Handle>Keronic</Handle>
+    </AprojectReferentie>
+
+    <MSoverdrachtspunt>
+        <Handle>0013</Handle>
+        <Identificatie>8712345123456</Identificatie>
+    </MSoverdrachtspunt>
+
+</NLCSnetbeheerType>
+```
+
+## 3.2 Falende tests
+
+Creëer de map `templates/v11/[regelnummer]/failing`, en voeg hieraan XML bestanden toe om te valideren. Hierbij is het belangrijk om rekening te houden met het volgende:
+- De testdata moet falend zijn
+- Probeer zo veel mogelijk edge cases te testen
+- Het is van belang om de testdata op te splitsen in losse bestanden per edge case om te isoleren of en waar mislukte tests plaatsvinden
+- Om te voldoen aan de XSD is een `AprojectReferentie` verplicht en moet deze en ieder NLCS++ object een `Handle` bevatten
+- Voeg geen velden/elementen toe die niet relevant zijn voor de test
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<NLCSnetbeheerType xmlns:keuzelijst="NLCSnetbeheer"
+                   xmlns:gml="http://www.opengis.net/gml/3.2"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="NLCSnetbeheer">
+    <VersieNummer>11</VersieNummer>
+    <AprojectReferentie>
+        <Handle>Keronic</Handle>
+    </AprojectReferentie>
+
+    <MSoverdrachtspunt>
+        <Handle>0013</Handle>
+    </MSoverdrachtspunt>
+
+</NLCSnetbeheerType>
+```
+
+## 3.3 Lokaal testen
+
+Om lokaal te testen zijn er momenteel 3 opties:
+
+### A. Saxon-HE + SchXslt2
+
+Run dit script lokaal om de Saxon-HE en SchXslt2 dependencies te installeren:
+```console
+scripts/install_dependencies.sh
+```
+
+Voer vervolgens dit commando uit om test lokaal uit te voeren:
+
+
+### B. SchXslt-CLI
+
+### C. VSCode extension + SchXslt-CLI
+
+## 3.4 Testautomatisering
+
