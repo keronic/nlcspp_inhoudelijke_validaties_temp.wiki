@@ -22,9 +22,9 @@ Pas `configuration/config.xml` aan, de volgende eigenschappen zijn beschikbaar:
 
 # 3. **Genereer validatierapport voor NLCS++ bestand**
 
-Gebruik een XSL Transformer om een NLCS++ bestand te valideren. Gebruik hiervoor `src/base/v11.xsl` in combinatie met de NLCS++ XML. Het outputformaat is `.svrl.xml`. 
+Gebruik een XSLT 2.0+ processors om een NLCS++ bestand te valideren. Gebruik hiervoor `src/base/v11.xsl` in combinatie met de NLCS++ XML. Het outputformaat is `.svrl.xml`. 
 
-Hieronder een voorbeeld van valideren met Java en [Saxon-HE](https://github.com/Saxonica/Saxon-HE):
+Hieronder een voorbeeld van valideren met [Saxon-HE](https://github.com/Saxonica/Saxon-HE):
 
 ```console
 java -jar saxon-he.jar -xsl:src/base/v11.xsl -s:path/to/nlcspp.xml -o:path/to/nlcspp_report.svrl.xml
@@ -81,7 +81,13 @@ Direct hieronder staat een `svrl:failed-assert` element; het object voldoet niet
 
 ***
 
-Binnen de `svrl:failed-assert` is meer gedetailleerde informatie over het falen van de validatie te vinden. Onder 
+Binnen de `svrl:failed-assert` is meer gedetailleerde informatie over het falen van de validatie te vinden. Bij het onderste `svrl:text` element is het bericht te vinden met een omschrijving van de oorzaak van de falende validatie:
+```xml
+<svrl:text>
+  Object ligt buiten het projectgebied.
+</svrl:text>
+```
+Daarnaast worden er velden meegeven die detail bieden:
 ```xml
 <svrl:property-reference property="scope">
   <svrl:text>Bestaande Situatie alle bedrijfstoestanden</svrl:text>
@@ -101,7 +107,14 @@ Binnen de `svrl:failed-assert` is meer gedetailleerde informatie over het falen 
 <svrl:property-reference property="geometry-2d">
   <svrl:text>170.0 120.0 220.0 70.0 180.0 30.0 170.0 120.0</svrl:text>
 </svrl:property-reference>
-<svrl:text>
-  Object ligt buiten het projectgebied.
-</svrl:text>
 ```
+Hiervoor zijn de volgende waarden mogelijk:
+| Veld          | Omschrijving | 
+|---            |---           |
+| `scope`       | De [scope](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#Bestaande%20Situatie%20alle%20bedrijfstoestanden) waarbinnen de regel gevalideerd is |
+| `rule-number` | Het [nummer](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#R.1) van de validatieregel (zonder 'R.') |
+| `severity`    | Het niveau van de gefaalde validatie binnen zijn scope (`Fout` of `Informerend`)|
+| `object-type` | Het object type waarop de validatie heeft plaatsgevonden |
+| `object-id`   | Het object ID (handle) van het object waarop de validatie heeft plaatsgevonden |
+| `geometry-2d` | 2D coördinaten waarop de validatie gefaald is |
+| `geometry-3d` | 3D coördinaten waarop de validatie gefaald is |
