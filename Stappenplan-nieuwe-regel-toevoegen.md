@@ -154,11 +154,13 @@ Om lokaal te testen zijn er momenteel 3 opties:
 ### A. Saxon-HE + SchXslt2
 
 Run dit script lokaal om de Saxon-HE en SchXslt2 dependencies te installeren:
+
 ```console
 scripts/install_dependencies.sh
 ```
 
 Voer vervolgens deze commando's uit om test lokaal uit te voeren:
+
 ```console
 # Transpileer Schematron naar XSL 
 java -jar saxon-he.jar -xsl:wrappers/transpile_phase_wrapper.xsl -s:validation_schemas/base/v11.sch -o:validation_schemas/base/v11.xsl phase=R.13
@@ -168,11 +170,31 @@ java -jar saxon-he.jar -xsl:validation_schemas/base/v11.xsl -s:templates/v11/R.1
 # Of
 java -jar saxon-he.jar -xsl:validation_schemas/base/v11.xsl -s:templates/v11/R.13/failing/failing.xml -o:R.13.svrl.xml
 ``` 
+
 Hiermee wordt het validatierapport `R.13.svrl.xml` genereerd. Zie [hier](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/wiki/Implementeren-NLCS-validatie#4-verwerk-validatierapport) voor meer details over het validatierapport.
 
-### B. SchXslt-CLI
+### B. SchXslt CLI
 
-### C. VSCode extension + SchXslt-CLI
+Download de [SchXslt CLI](https://codeberg.org/SchXslt/schxslt/src/branch/main#command-line), plaats deze in de root van de repository en voer het volgende commando uit:
+
+```console
+java -jar schxslt-cli.jar -s validation_schemas/base/v11.sch -d templates/v11/R.13/passing/passing.xml -p R.13 -v
+# Of
+java -jar schxslt-cli.jar -s validation_schemas/base/v11.sch -d templates/v11/R.13/failing/failing.xml -p R.13 -v
+```
+
+Het validatierapport wordt geprint in de terminal, beginnend met `[valid]` of `[invalid]`.
+
+### C. VS Code extension + SchXslt-CLI
+
+Download de [SchXslt CLI](https://codeberg.org/SchXslt/schxslt/src/branch/main#command-line), plaats deze in de root van de repository. Installeer de [NLCS++ Schematron test suite](https://github.com/krn-sytse/nlcspp-schematron-test-suite?tab=readme-ov-file#known-issues).
+
+Open het test tabblad en trap de test af door op het play-icoontje te klikken:
+
+<img width="433" height="771" alt="image" src="https://github.com/user-attachments/assets/ea7b5452-e3c6-4d25-b21c-daf842f874e3" />
+
+Het validatierapport wordt met kleur geprint in de terminal, beginnend met `[valid]` of `[invalid]`.
 
 ## 3.4 Testautomatisering
 
+Testbestanden worden automatisch gevalideerd in de CI pipeline. Zie [hier](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/wiki/Workflows#rule-validation-ci) voor meer details.
