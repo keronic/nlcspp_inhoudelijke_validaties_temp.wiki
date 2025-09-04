@@ -73,6 +73,9 @@ Maak `validation_schemas/patterns/v11/[regelnummer].sch` aan, die het zojuist ge
 
 ## 2.3 Phase en include
 
+Voeg de phase toe aan het Schematron basisbestand in `validation_schemas/base/v11.sch`. Hierbij is het belangrijk om rekening te houden met het volgende:
+- Het attributen `id` (van phase) en `pattern` (van active) moeten overeenkomen met het `id` van de pattern
+
 ```xml
 <phase id="R.13">
     <active pattern="R.13"/>
@@ -155,8 +158,17 @@ Run dit script lokaal om de Saxon-HE en SchXslt2 dependencies te installeren:
 scripts/install_dependencies.sh
 ```
 
-Voer vervolgens dit commando uit om test lokaal uit te voeren:
+Voer vervolgens deze commando's uit om test lokaal uit te voeren:
+```console
+# Transpileer Schematron naar XSL 
+java -jar saxon-he.jar -xsl:wrappers/transpile_phase_wrapper.xsl -s:validation_schemas/base/v11.sch -o:validation_schemas/base/v11.xsl phase=R.13
 
+# Genereer validatierapport
+java -jar saxon-he.jar -xsl:validation_schemas/base/v11.xsl -s:templates/v11/R.13/passing/passing.xml -o:R.13.svrl.xml
+# Of
+java -jar saxon-he.jar -xsl:validation_schemas/base/v11.xsl -s:templates/v11/R.13/failing/failing.xml -o:R.13.svrl.xml
+``` 
+Hiermee wordt het validatierapport `R.13.svrl.xml` genereerd. Zie [hier](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/wiki/Implementeren-NLCS-validatie#4-verwerk-validatierapport) voor meer details over het validatierapport.
 
 ### B. SchXslt-CLI
 
