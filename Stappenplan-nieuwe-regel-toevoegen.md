@@ -1,4 +1,4 @@
-# 1. Voeg regel toe aan documentatie/configuratie
+# 1. Voeg regel toe aan documentatie
 
 In `doc/NLCSValidatieRegels.xml`, voeg de validatieregel en benodigde informatie toe:
 
