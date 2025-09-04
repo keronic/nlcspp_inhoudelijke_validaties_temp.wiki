@@ -20,7 +20,7 @@ dist
 Pas `configuration/config.xml` aan, de volgende eigenschappen zijn beschikbaar:
 - Language: `nl` of `en`
 
-# 3. **Genereer validatierapport voor NLCS++ bestand**
+# 3. **Valideer NLCS++ bestand**
 
 Gebruik een XSLT 2.0+ processor om een NLCS++ bestand te valideren. Gebruik hiervoor `src/base/v11.xsl` in combinatie met de NLCS++ XML. De output maakt gebruik van de Schematron Validation Report Language (`.svrl.xml`). 
 
@@ -30,7 +30,7 @@ Hieronder een voorbeeld van valideren met [Saxon-HE](https://github.com/Saxonica
 java -jar saxon-he.jar -xsl:src/base/v11.xsl -s:path/to/nlcspp.xml -o:path/to/nlcspp_report.svrl.xml
 ```
 
-# 4. **Verwerken validatierapport**
+# 4. **Verwerk validatierapport**
 
 Het rapport bevat informatie over de uitgevoerde validaties en gedetailleerde informatie of de falende validaties. Hieronder is een snippet uit een rapport met falende validaties:
 
