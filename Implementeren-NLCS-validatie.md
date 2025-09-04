@@ -22,7 +22,7 @@ Pas `configuration/config.xml` aan, de volgende eigenschappen zijn beschikbaar:
 
 # 3. **Genereer validatierapport voor NLCS++ bestand**
 
-Gebruik een XSLT 2.0+ processors om een NLCS++ bestand te valideren. Gebruik hiervoor `src/base/v11.xsl` in combinatie met de NLCS++ XML. Het outputformaat is `.svrl.xml`. 
+Gebruik een XSLT 2.0+ processor om een NLCS++ bestand te valideren. Gebruik hiervoor `src/base/v11.xsl` in combinatie met de NLCS++ XML. De output maakt gebruik van de Schematron Validation Report Language (`.svrl.xml`). 
 
 Hieronder een voorbeeld van valideren met [Saxon-HE](https://github.com/Saxonica/Saxon-HE):
 
