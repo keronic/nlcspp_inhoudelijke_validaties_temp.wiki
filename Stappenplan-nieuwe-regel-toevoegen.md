@@ -52,7 +52,7 @@ Implementeer de regel als een Schematron abstract pattern in `validation_schemas
 </pattern>
 ```
 
-# 2.2 Pattern
+## 2.2 Pattern
 
 Maak `validation_schemas/patterns/v11/[regelnummer].sch` aan, die het zojuist gecreëerde abstract pattern implementeert. Hierbij is het belangrijk om rekening te houden met het volgende:
 - Om het abstract pattern correct te implementeren moet het `is-a` attribuut overeenkomen met het `id` van het abstract pattern
@@ -71,7 +71,7 @@ Maak `validation_schemas/patterns/v11/[regelnummer].sch` aan, die het zojuist ge
 </pattern>
 ```
 
-# 2.3 Phase en include
+## 2.3 Phase en include
 
 ```xml
 <phase id="R.13">
