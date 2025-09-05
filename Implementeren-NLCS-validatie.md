@@ -65,7 +65,7 @@ Het rapport bevat informatie over de uitgevoerde validaties en gedetailleerde in
 
 ## 4.1 Afgetrapte regel
 
-In de bovenste regel zien we dat er een regels is afgetrapt, in dit geval voor een `MSstation` of `ABeschermingsvlak`:
+In de bovenste regel zien we dat er een regel is afgetrapt, in dit geval voor een `MSstation` of `ABeschermingsvlak`:
 ```xml
 <svrl:fired-rule context="//nlcs:MSstation[keronic:rule-within-scope-for-object(3, .)] | //nlcs:ABeschermingsvlak[keronic:rule-within-scope-for-object(3, .)]"/>
 ```
@@ -90,7 +90,7 @@ Binnen de `svrl:failed-assert` is meer gedetailleerde informatie over het falen 
 
 ## 4.4 Validatie eigenschappen
 
-Naast het bericht worden er velden meegeven die detail bieden:
+Naast het bericht worden er `svrl:property-reference` elementen gegenereerd die meer gedetailleerde informatie over de gefaalde validatie geven:
 ```xml
 <svrl:property-reference property="scope">
   <svrl:text>Bestaande Situatie alle bedrijfstoestanden</svrl:text>
@@ -119,5 +119,5 @@ Hiervoor zijn de volgende waarden mogelijk:
 | `severity`    | Het niveau van de gefaalde validatie binnen zijn scope (`Fout` of `Informerend`)|
 | `object-type` | Het object type waarop de validatie heeft plaatsgevonden |
 | `object-id`   | Het object ID (handle) van het object waarop de validatie heeft plaatsgevonden |
-| `geometry-2d` | 2D coördinaten waarop de validatie gefaald is |
-| `geometry-3d` | 3D coördinaten waarop de validatie gefaald is |
+| `geometry-2d` | 2D coördinaten waarop de validatie gefaald is (optioneel) |
+| `geometry-3d` | 3D coördinaten waarop de validatie gefaald is (optioneel) |
