@@ -32,32 +32,58 @@ java -jar saxon-he.jar -xsl:src/base/v11.xsl -s:path/to/nlcspp.xml -o:path/to/nl
 
 # 4. **Verwerk validatierapport**
 
+In het onderstaande voorbeeld wordt het volgende (incomplete) NLCS++ object gevalideerd:
+
+```xml
+<MSkabel>
+    <Handle>6301</Handle>
+    <Status>BESTAAND</Status>
+    <Bedrijfstoestand>IN BEDRIJF</Bedrijfstoestand>
+    ...
+    <Geometry>
+        <gml:LineString
+            srsDimension="3"
+            srsName="EPSG:28992">
+            <gml:posList>
+                21.0 21.0 -0.80
+                21.3 21.0 -0.80
+                71.3 21.1 -0.80
+            </gml:posList>
+        </gml:LineString>
+    </Geometry>
+</MSkabel>
+```
+
 Het rapport bevat informatie over de uitgevoerde validaties en gedetailleerde informatie of de falende validaties. Hieronder is een snippet uit een rapport met falende validaties:
 
 ```xml
 ...
-<svrl:fired-rule context="//nlcs:MSstation[keronic:rule-within-scope-for-object(3, .)] | //nlcs:ABeschermingsvlak[keronic:rule-within-scope-for-object(3, .)]"/>
-<svrl:failed-assert id="assert-area-interacts-with-project-area" test="keronic:area-2d-interacts-with-area-2d($area_pos_list, $project_area_pos_list)" location="/Q{NLCSnetbeheer}NLCSnetbeheerType[1]/Q{NLCSnetbeheer}MSstation[1]">
+<svrl:fired-rule context="//nlcs:MSkabel[keronic:rule-within-scope-for-object(4, .)]"/>
+<svrl:failed-assert id="line-geometry-line-segments-meet-length-demand" test="empty($line_segments_not_meeting_length_demands)" location="/Q{NLCSnetbeheer}NLCSnetbeheerType[1]/Q{NLCSnetbeheer}MSkabel[1]">
   <svrl:property-reference property="scope">
     <svrl:text>Bestaande Situatie alle bedrijfstoestanden</svrl:text>
   </svrl:property-reference>
   <svrl:property-reference property="rule-number">
-    <svrl:text>3</svrl:text>
-  </svrl:property-reference>
-  <svrl:property-reference property="severity">
-    <svrl:text>Fout</svrl:text>
+    <svrl:text>4</svrl:text>
   </svrl:property-reference>
   <svrl:property-reference property="object-type">
-    <svrl:text>MSstation</svrl:text>
+    <svrl:text>MSkabel</svrl:text>
   </svrl:property-reference>
   <svrl:property-reference property="object-id">
-    <svrl:text>611B</svrl:text>
+    <svrl:text>6301</svrl:text>
   </svrl:property-reference>
-  <svrl:property-reference property="geometry-2d">
-    <svrl:text>170.0 120.0 220.0 70.0 180.0 30.0 170.0 120.0</svrl:text>
+  <svrl:property-reference property="geometries">
+    <svrl:text>
+      <gml:LineString srsDimension="3" srsName="EPSG:7415">
+        <gml:posList>
+          21.3 21 -0.8 
+          71.3 21.1 -0.8
+        </gml:posList>
+      </gml:LineString>
+    </svrl:text>
   </svrl:property-reference>
   <svrl:text>
-    Object ligt buiten het projectgebied.
+    Een lijnsegment is korter dan 10cm of langer dan 50m.
   </svrl:text>
 </svrl:failed-assert>
 ...
@@ -65,17 +91,17 @@ Het rapport bevat informatie over de uitgevoerde validaties en gedetailleerde in
 
 ## 4.1 Afgetrapte regel
 
-In de bovenste regel zien we dat er een regel is afgetrapt, in dit geval voor een `MSstation` of `ABeschermingsvlak`:
+In de bovenste regel zien we dat er een regel is afgetrapt, in dit geval voor een `MSkabel`:
 ```xml
-<svrl:fired-rule context="//nlcs:MSstation[keronic:rule-within-scope-for-object(3, .)] | //nlcs:ABeschermingsvlak[keronic:rule-within-scope-for-object(3, .)]"/>
+<svrl:fired-rule context="//nlcs:MSkabel[keronic:rule-within-scope-for-object(4, .)]"/>"/>
 ```
 
 ## 4.2 Gefaalde validatie
 
 Direct hieronder staat een `svrl:failed-assert` element; het object voldoet niet aan de eisen van de regel:
 ```xml
-<svrl:failed-assert id="assert-area-interacts-with-project-area" test="keronic:area-2d-interacts-with-area-2d($area_pos_list, $project_area_pos_list)" location="/Q{NLCSnetbeheer}NLCSnetbeheerType[1]/Q{NLCSnetbeheer}MSstation[1]">
-  ...
+<svrl:failed-assert id="line-geometry-line-segments-meet-length-demand" test="empty($line_segments_not_meeting_length_demands)" location="/Q{NLCSnetbeheer}NLCSnetbeheerType[1]/Q{NLCSnetbeheer}MSkabel[1]">
+...
 </svrl:failed-assert>
 ```
 
@@ -84,7 +110,7 @@ Direct hieronder staat een `svrl:failed-assert` element; het object voldoet niet
 Binnen de `svrl:failed-assert` is meer gedetailleerde informatie over het falen van de validatie te vinden. Bij het onderste `svrl:text` element is het bericht te vinden met een omschrijving van de oorzaak van de falende validatie:
 ```xml
 <svrl:text>
-  Object ligt buiten het projectgebied.
+  Een lijnsegment is korter dan 10cm of langer dan 50m.
 </svrl:text>
 ```
 
@@ -96,28 +122,33 @@ Naast het bericht worden er `svrl:property-reference` elementen gegenereerd die 
   <svrl:text>Bestaande Situatie alle bedrijfstoestanden</svrl:text>
 </svrl:property-reference>
 <svrl:property-reference property="rule-number">
-  <svrl:text>3</svrl:text>
-</svrl:property-reference>
-<svrl:property-reference property="severity">
-  <svrl:text>Fout</svrl:text>
+  <svrl:text>4</svrl:text>
 </svrl:property-reference>
 <svrl:property-reference property="object-type">
-  <svrl:text>MSstation</svrl:text>
+  <svrl:text>MSkabel</svrl:text>
 </svrl:property-reference>
 <svrl:property-reference property="object-id">
-  <svrl:text>611B</svrl:text>
+  <svrl:text>6301</svrl:text>
 </svrl:property-reference>
-<svrl:property-reference property="geometry-2d">
-  <svrl:text>170.0 120.0 220.0 70.0 180.0 30.0 170.0 120.0</svrl:text>
+<svrl:property-reference property="geometries">
+  <svrl:text>
+    <gml:LineString srsDimension="3" srsName="EPSG:7415">
+      <gml:posList>
+        21.3 21 -0.8 
+        71.3 21.1 -0.8
+      </gml:posList>
+    </gml:LineString>
+  </svrl:text>
 </svrl:property-reference>
 ```
 Hiervoor zijn de volgende waarden mogelijk:
-| Veld          | Omschrijving | 
-|---            |---           |
-| `scope`       | De [scope](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#Bestaande%20Situatie%20alle%20bedrijfstoestanden) waarbinnen de regel gevalideerd is |
-| `rule-number` | Het [nummer](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#R.1) van de validatieregel (zonder 'R.') |
-| `severity`    | Het niveau van de gefaalde validatie binnen zijn scope (`Fout` of `Informerend`)|
-| `object-type` | Het object type waarop de validatie heeft plaatsgevonden |
-| `object-id`   | Het object ID (handle) van het object waarop de validatie heeft plaatsgevonden |
-| `geometry-2d` | 2D coördinaten waarop de validatie gefaald is (optioneel) |
-| `geometry-3d` | 3D coördinaten waarop de validatie gefaald is (optioneel) |
+| Veld          | Omschrijving | Verplicht? |
+| ---           | ---          |:---:       |
+| `scope`       | De [scope](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#Bestaande%20Situatie%20alle%20bedrijfstoestanden) waarbinnen de regel gevalideerd is | ✓* |
+| `rule-number` | Het [nummer](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#R.1) van de validatieregel (zonder 'R.') | ✓ |
+| `severity`    | Het niveau van de gefaalde validatie binnen zijn scope (`Fout` of `Informerend`)| ✓ |
+| `object-type` | Het object type waarop de validatie heeft plaatsgevonden | ✓* |
+| `object-id`   | Het object ID (handle) van het object waarop de validatie heeft plaatsgevonden | ✓* |
+| `geometries`  | De geometrie(ën) waarop de validatie gefaald is | |
+
+_* Met uitzondering voor [R.1](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#R.1), deze dekt de structuur van het document, niet de objecten zelf._
