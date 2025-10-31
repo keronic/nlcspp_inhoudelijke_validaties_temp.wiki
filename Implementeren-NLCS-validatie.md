@@ -17,7 +17,7 @@ dist
 
 # 2. **Configureer validatie**
 
-Pas `configuration/config.xml` aan, de volgende eigenschappen zijn beschikbaar:
+Pas `configuration/user_config.xml` aan, de volgende eigenschappen zijn beschikbaar:
 - Language: `nl` of `en`
 
 # 3. **Valideer NLCS++ bestand**
