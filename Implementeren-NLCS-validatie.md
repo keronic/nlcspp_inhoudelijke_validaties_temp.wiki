@@ -22,12 +22,12 @@ Pas `configuration/user_config.xml` aan, de volgende eigenschappen zijn beschikb
 
 # 3. **Valideer NLCS++ bestand**
 
-Gebruik een XSLT 2.0+ processor om een NLCS++ bestand te valideren. Gebruik hiervoor `src/base/v11.xsl` in combinatie met de NLCS++ XML. De output maakt gebruik van de Schematron Validation Report Language (`.svrl.xml`). 
+Gebruik een XSLT 2.0+ processor om een NLCS++ bestand te valideren. Gebruik hiervoor `src/base/v[VERSIENUMMER].xsl` in combinatie met de NLCS++ XML. De output maakt gebruik van de Schematron Validation Report Language (`.svrl.xml`). 
 
 Hieronder een voorbeeld van valideren met [Saxon-HE](https://github.com/Saxonica/Saxon-HE):
 
 ```console
-java -jar saxon-he.jar -xsl:src/base/v[VERSIENUMMER].xsl -s:path/to/nlcspp.xml -o:path/to/nlcspp_report.svrl.xml
+java -jar saxon-he.jar -xsl:src/base/v12.xsl -s:path/to/nlcspp.xml -o:path/to/nlcspp_report.svrl.xml
 ```
 
 # 4. **Verwerk validatierapport**
