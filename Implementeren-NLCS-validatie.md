@@ -27,7 +27,7 @@ Gebruik een XSLT 2.0+ processor om een NLCS++ bestand te valideren. Gebruik hier
 Hieronder een voorbeeld van valideren met [Saxon-HE](https://github.com/Saxonica/Saxon-HE):
 
 ```console
-java -jar saxon-he.jar -xsl:src/base/v11.xsl -s:path/to/nlcspp.xml -o:path/to/nlcspp_report.svrl.xml
+java -jar saxon-he.jar -xsl:src/base/v[VERSIENUMMER].xsl -s:path/to/nlcspp.xml -o:path/to/nlcspp_report.svrl.xml
 ```
 
 # 4. **Verwerk validatierapport**
