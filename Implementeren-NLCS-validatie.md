@@ -43,7 +43,7 @@ In het onderstaande voorbeeld wordt het volgende (incomplete) NLCS++ object geva
     <Geometry>
         <gml:LineString
             srsDimension="3"
-            srsName="EPSG:28992">
+            srsName="EPSG:7415">
             <gml:posList>
                 21.0 21.0 -0.80
                 21.3 21.0 -0.80
