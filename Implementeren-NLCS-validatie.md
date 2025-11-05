@@ -148,7 +148,7 @@ Hiervoor zijn de volgende waarden mogelijk:
 | `rule-number` | Het [nummer](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#R.1) van de validatieregel (zonder 'R.') | ✓ |
 | `severity`    | Het niveau van de gefaalde validatie binnen zijn scope (`Fout` of `Informerend`)| ✓ |
 | `object-type` | Het object type waarop de validatie heeft plaatsgevonden | ✓* |
-| `object-id`   | Het object ID (handle) van het object waarop de validatie heeft plaatsgevonden | ✓* |
+| `object-id`   | Het object ID van het object waarop de validatie heeft plaatsgevonden | ✓* |
 | `geometries`  | De geometrie(ën) waarop de validatie gefaald is | |
 
 _* Met uitzondering voor [R.1](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#R.1), deze dekt de structuur van het document, niet de objecten zelf._
