@@ -95,12 +95,12 @@ De volgende situaties worden getest op lijnen en polygons
 
 ## Lijngeometrie
 ### Positief
-* Lijnsegmenten tussen 10cm en 50cm
+* Lijnsegmenten tussen 10cm en 50m
 * Hoeken tussen lijnsegmenten <45 graden
 ![image](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/blob/main/doc/screenshots/r4/r4_line_correct.png)
 
 ### Negatief
-* Lijnsegmenten >50cm
+* Lijnsegmenten >50m
 ![image](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/blob/main/doc/screenshots/r4/r4_line_too_long.png)
 
 * Lijnsegmenten < 10 cm
@@ -111,11 +111,11 @@ De volgende situaties worden getest op lijnen en polygons
 
 ## Polygongeometrie
 ### Positief
-* Lijnsegmenten tussen 10cm en 50cm
+* Lijnsegmenten tussen 10cm en 50m
 ![image](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/blob/main/doc/screenshots/r4/r4_polygon_correct.png)
 
 ### Negatief
-* Lijnsegment >50cm
+* Lijnsegment >50m
 ![image](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/blob/main/doc/screenshots/r4/r4_polygon_line_too_long.png)
 
 * Lijnsegment <10cm
