@@ -1,6 +1,6 @@
 NLCS++ ondersteunt de verschillende fasen van het aanlegproces: van het aanleveren van de bestaande situatie tot de eindrevisie. Context voor het uitvoeren van inhoudelijke validaties is daarom van belang. 
 
-Voor het creëren van deze context bestaat er binnen de software de entiteit Scope. De attributen Tekeningtype, Status en de Bedrijfstoestand vormen de basis van een Scope. Aan een Scope zijn de Validatieregels gekoppeld met de bijbehorende Ernst (fout, waarschuwing, informerend). Een Validatieregel geeft de definitie van de betreffende controle. Elke validatieregel is uniek genummerd en is gekoppeld aan de objecttypes die gevalideerd worden (Validatieobjecten). Het onderstaande figuur illustreert schematisch de relaties tussen deze entiteiten.
+Voor het creëren van deze context bestaat er binnen de software de entiteit **Scope**. De attributen Tekeningtype, Status en de Bedrijfstoestand vormen de basis van een Scope. Aan een Scope zijn de **Validatieregels** gekoppeld met de bijbehorende **Ernst** (fout, waarschuwing, informerend). Een Validatieregel geeft de definitie van de betreffende controle. Elke validatieregel is uniek genummerd en is gekoppeld aan de objecttypes die gevalideerd worden (**Validatieobjecten**). Het onderstaande figuur illustreert schematisch de relaties tussen deze entiteiten.
 
 <img width="452" height="92" alt="image" src="https://github.com/user-attachments/assets/36324e3e-41b1-4221-a6c3-f0eddf5af0c6" />
 
