@@ -509,7 +509,7 @@ De volgende situaties worden getest:
 - MSkabel met status `VERWIJDERD` waar alsnog een verplaatsing voor is gedocumenteerd
 - MSkabel waar geen GisId match voor is om de verplaatsing mee te documenteren
 
-# R.30
+# R.30 - Mantelbuis Inhoud referenties
 De volgende situaties worden getest:
 
 ## Positief
