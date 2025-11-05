@@ -23,14 +23,12 @@ De volgende combinaties worden getest:
 ### Deelrevisie
 - Object met status `BESTAAND`
 - Object met status `REVISIE`
-- Object met status `TIJDELIJK`
 - Object met status `VERWIJDERD`
 
 ### Definitief ontwerp
 - Object met status `NIEUW`
 - Object met status `BESTAAND`
 - Object met status `REVISIE`
-- Object met status `TIJDELIJK`
 - Object met status `VERWIJDERD`
 
 ### Eindrevisie
@@ -42,7 +40,6 @@ De volgende combinaties worden getest:
 ### Bestaande situatie
 - Object met status `NIEUW`
 - Object met status `REVISIE`
-- Object met status `TIJDELIJK`
 - Object met status `VERWIJDERD`
 
 ### Deelrevisie
@@ -52,7 +49,7 @@ De volgende combinaties worden getest:
 - Object met status `ONBEKEND`
 
 ### Eindrevisie
-- Object met status `TIJDELIJK`
+- geen
 
 # R.3 - Geometrie binnen Projectvlak
 De volgende situaties worden getest bij het valideren van de verschillende geometrietypen binnen het projectvlak:
@@ -131,7 +128,6 @@ De volgende situaties worden getest:
 ## Positief
 - Bestaand object met zowel GisId als AssetId
 - Revisie object met zowel GisId als AssetId
-- Tijdelijk object zonder GisId en zonder AssetId
 - Nieuwe objecten zonder GisId en zonder AssetId
 - Verwijderd object met zowel GisId als AssetId
 
@@ -146,9 +142,6 @@ De volgende situaties worden getest:
 
 ### Revisie object
 - Zowel geen GisId als AssetId
-
-### Tijdelijk object
-- Zowel een GisId als AssetId
 
 ### Verwijderd object
 - Zowel geen GisId als AssetId
