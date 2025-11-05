@@ -508,3 +508,15 @@ De volgende situaties worden getest:
 - LSkabel waar geen GisId match voor is om de verplaatsing mee te documenteren
 - MSkabel met status `VERWIJDERD` waar alsnog een verplaatsing voor is gedocumenteerd
 - MSkabel waar geen GisId match voor is om de verplaatsing mee te documenteren
+
+# R.30
+De volgende situaties worden getest:
+
+## Positief
+- Een mantelbuis met correcte referenties naar de inhoud en de mantelbuisinhoud
+
+## Negatief
+- Een mantelbuisInhoud waar het inhoudID veld refereert naar de desbetreffende Mantelbuis
+- Een mantelbuisInhoud waar de MantelbuisID niet naar een mantelbuis refereert
+- Een mantelbuisInhoud waar het ObjectTypeInhoud niet matched met het InhoudID
+  - Het ID verwijst naar een LSkabel, maar het object met het desbetreffende ID is een MSkabel
