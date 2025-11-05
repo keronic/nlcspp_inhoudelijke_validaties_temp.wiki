@@ -1,4 +1,4 @@
-Welkom op de Wiki van de Inhoudelijke Validatie van NLCS++ Netbeheer.
+Welkom op de Wiki van de Inhoudelijke Validaties van NLCS++ Netbeheer.
 
 ## Concept
 
