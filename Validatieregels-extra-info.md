@@ -160,14 +160,10 @@ De volgende situaties worden getest:
 De volgende situaties worden getest:
 
 ## Positief
-- LSkabel met Subnettype
-- MSkabel met Subnettype
-- LSmof met Subnettype
+- Object met Subnettype
 
 ## Negatief
-- LSkabel zonder Subnettype
-- MSkabel zonder Subnettype
-- LSmof zonder Subnettype
+- Object zonder Subnettype
 
 # R.8 - Verplichte kenmerken Kabels
 De volgende situaties worden getest:
